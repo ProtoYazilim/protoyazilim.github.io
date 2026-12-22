@@ -559,3 +559,42 @@ a.store-button:hover {
   width: 18px;
   height: 16px;
 }
+
+/* Store links toggled by games/backgammon-leo/store.js */
+.showcase-page [hidden] {
+  display: none !important;
+}
+
+/* Landscape board pictures (Backgammon Leo) */
+.game-card .game-preview.is-wide img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+}
+
+.board-strip {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 12px;
+}
+
+.board-strip figure {
+  flex: 0 0 auto;
+  width: min(330px, 80vw);
+  margin: 0;
+  scroll-snap-align: start;
+}
+
+.board-strip img {
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+}
+
+.board-strip figcaption {
+  font-family: Rubik;
+  font-size: 15px;
+  color: var(--showcase-muted);
+  margin-top: 10px;
+}

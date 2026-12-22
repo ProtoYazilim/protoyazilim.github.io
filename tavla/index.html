@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<!--
+  Share link for Tavla Leo / Backgammon Leo: https://www.protoyazilim.com/tavla/
+  iPhone and iPad go to the App Store, Android to Google Play, everything else
+  (or a platform whose store URL is still empty) to the game page.
+  Store URLs: /games/backgammon-leo/config.js
+-->
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tavla Leo: Online ve İnternetsiz Tavla</title>
+  <meta name="description" content="Online rakiplerle, arkadaşınla veya internetsiz klasik tavla oyna. Ücretsiz indir.">
+  <link rel="canonical" href="https://www.protoyazilim.com/games/backgammon-leo/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tavla Leo: Online ve İnternetsiz Tavla">
+  <meta property="og:description" content="Online rakiplerle, arkadaşınla veya internetsiz klasik tavla oyna. Ücretsiz indir.">
+  <meta property="og:url" content="https://www.protoyazilim.com/tavla/">
+  <meta property="og:image" content="https://www.protoyazilim.com/games/backgammon-leo/img/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Proto Yazılım">
+  <meta name="twitter:card" content="summary_large_image">
+  <script src="/games/backgammon-leo/config.js"></script>
+  <script>
+    (function () {
+      var config = window.INVITE_CONFIG || {};
+      var ua = navigator.userAgent;
+      // iPadOS calls itself a Mac; only the iPad has a touch screen.
+      var ios =
+        /iPhone|iPad|iPod/i.test(ua) ||
+        (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+      var store = /Android/i.test(ua)
+        ? config.androidStoreUrl
+        : ios
+          ? config.iosStoreUrl
+          : "";
+      // replace() keeps this page out of history, so Back does not loop.
+      location.replace(store || "/games/backgammon-leo/");
+    })();
+  </script>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #1e1d1d;
+      font-family: system-ui, sans-serif;
+    }
+    a { color: #fff; }
+  </style>
+</head>
+<body>
+  <a href="/games/backgammon-leo/">Tavla Leo / Backgammon Leo</a>
+</body>
+</html>
