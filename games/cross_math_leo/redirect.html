@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Cross Math LEO</title>
+  <link rel="canonical" href="https://www.protoyazilim.com/games/cross-math-leo/" />
+  <meta name="description" content="Find the missing numbers and solve crossword-style math puzzles." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Cross Math LEO" />
+  <meta property="og:description" content="Find the missing numbers and solve crossword-style math puzzles." />
+  <meta property="og:image" content="https://www.protoyazilim.com/games/cross-math-leo/img/icon.png" />
+  <meta property="og:url" content="https://www.protoyazilim.com/games/cross_math_leo/redirect.html" />
+  <meta name="twitter:card" content="summary" />
+  <!--
+    Share link used inside the game (lib/config/store_config.dart). Do not move
+    or rename: shipped app versions point here.
+  -->
+  <script>
+    (function () {
+      var APP_STORE = 'https://apps.apple.com/app/id6785527621';
+      var GOOGLE_PLAY = 'https://play.google.com/store/apps/details?id=com.protoyazilim.crossmath';
+      var GAME_PAGE = '/games/cross-math-leo/';
+      // Set to true once the game is live on Google Play.
+      var ANDROID_LIVE = false;
+
+      var ua = navigator.userAgent || '';
+      // iPadOS reports itself as a Mac, so check for touch as well.
+      var isIOS = /iPhone|iPad|iPod/.test(ua) ||
+        (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+      var target = GAME_PAGE;
+      if (isIOS) target = APP_STORE;
+      else if (/Android/.test(ua) && ANDROID_LIVE) target = GOOGLE_PLAY;
+      window.location.replace(target);
+    })();
+  </script>
+  <noscript><meta http-equiv="refresh" content="0;url=/games/cross-math-leo/" /></noscript>
+</head>
+<body>
+  <p><a href="/games/cross-math-leo/">Cross Math LEO</a></p>
+</body>
+</html>
