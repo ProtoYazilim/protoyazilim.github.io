@@ -22,8 +22,6 @@
       var APP_STORE = 'https://apps.apple.com/app/id6785527621';
       var GOOGLE_PLAY = 'https://play.google.com/store/apps/details?id=com.protoyazilim.crossmath';
       var GAME_PAGE = '/games/cross-math-leo/';
-      // Set to true once the game is live on Google Play.
-      var ANDROID_LIVE = false;
 
       var ua = navigator.userAgent || '';
       // iPadOS reports itself as a Mac, so check for touch as well.
@@ -31,7 +29,7 @@
         (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
       var target = GAME_PAGE;
       if (isIOS) target = APP_STORE;
-      else if (/Android/.test(ua) && ANDROID_LIVE) target = GOOGLE_PLAY;
+      else if (/Android/.test(ua)) target = GOOGLE_PLAY;
       window.location.replace(target);
     })();
   </script>
