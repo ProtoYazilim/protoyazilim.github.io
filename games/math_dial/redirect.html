@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Math Dial</title>
+  <meta name="description" content="Train your brain with fun math puzzles." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Math Dial" />
+  <meta property="og:description" content="Train your brain with fun math puzzles." />
+  <meta property="og:image" content="https://www.protoyazilim.com/games/math_dial/icon.png" />
+  <meta property="og:url" content="https://www.protoyazilim.com/games/math_dial/redirect.html" />
+  <meta name="twitter:card" content="summary" />
+  <!--
+    Share link used inside the game (lib/config/store_config.dart). Do not move
+    or rename: shipped app versions point here.
+
+    A store stays '' until the game is live there; this page is shown instead.
+    On launch day fill in:
+      APP_STORE   https://apps.apple.com/app/id<numeric Apple ID>
+      GOOGLE_PLAY https://play.google.com/store/apps/details?id=com.protoyazilim.mathdial
+    and, for update prompts, version.json next to this file:
+      { "ios": { "version": "1.1.0" }, "android": { "version": "1.1.0" } }
+    Only ever name a version that players can already download.
+  -->
+  <script>
+    var APP_STORE = '';
+    var GOOGLE_PLAY = 'https://play.google.com/store/apps/details?id=com.protoyazilim.mathdial';
+    (function () {
+      var ua = navigator.userAgent || '';
+      // iPadOS reports itself as a Mac, so check for touch as well.
+      var isIOS = /iPhone|iPad|iPod/.test(ua) ||
+        (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+      var target = isIOS ? APP_STORE : /Android/.test(ua) ? GOOGLE_PLAY : '';
+      if (target) window.location.replace(target);
+    })();
+  </script>
+  <style>
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      background: #3c0454; color: #fff4fb; text-align: center;
+      font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; line-height: 1.5;
+    }
+    main { padding: 32px 24px; max-width: 420px; }
+    img { width: 144px; height: 144px; border-radius: 32px; }
+    h1 { margin: 20px 0 4px; font-size: 32px; }
+    p { margin: 0 0 20px; color: #f2cfea; font-size: 18px; }
+    a { color: #ffe9a6; margin: 0 8px; }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="icon.png" alt="" />
+    <h1>Math Dial</h1>
+    <p id="text">Train your brain with fun math puzzles.</p>
+    <div>
+      <a id="ios" hidden>App Store</a>
+      <a id="android" hidden>Google Play</a>
+      <a href="https://www.protoyazilim.com">Proto Yazılım</a>
+    </div>
+  </main>
+  <script>
+    (function () {
+      // [slogan, shown while the game is in no store yet]
+      var texts = {
+        en: ['Train your brain with fun math puzzles.', 'Coming soon to the App Store and Google Play.'],
+        tr: ['Eğlenceli matematik bulmacalarıyla zekânı geliştir.', 'Yakında App Store ve Google Play’de.'],
+        ar: ['درّب عقلك مع ألغاز رياضيات ممتعة.', 'قريبًا على App Store وGoogle Play.'],
+        zh: ['用有趣的数学谜题锻炼头脑。', '即将登陆 App Store 和 Google Play。'],
+        ja: ['楽しい算数パズルで頭を鍛えよう。', 'App Store と Google Play で近日公開。']
+      };
+      var lang = (navigator.language || 'en').slice(0, 2).toLowerCase();
+      if (!texts[lang]) lang = 'en';
+      document.documentElement.lang = lang;
+      if (lang === 'ar') document.documentElement.dir = 'rtl';
+      var live = APP_STORE || GOOGLE_PLAY;
+      document.getElementById('text').textContent = texts[lang][0] + (live ? '' : ' ' + texts[lang][1]);
+      [['ios', APP_STORE], ['android', GOOGLE_PLAY]].forEach(function (store) {
+        var link = document.getElementById(store[0]);
+        if (store[1]) { link.href = store[1]; link.hidden = false; }
+      });
+    })();
+  </script>
+</body>
+</html>
